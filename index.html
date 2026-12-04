@@ -1,9 +1,52 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
-    <title>Мои шахматы</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шахматы</title>
+    <!-- Подключаем стили для доски -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cm-chessboard@8.4.0/assets/cm-chessboard.css">
+    <style>
+        body {
+            background-color: #2b2b2b; /* Темный фон */
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 24px;
+        }
+        #board {
+            width: 100%;
+            max-width: 400px; /* Чтобы доска не была гигантской на ПК, но влезала на телефон */
+            margin-top: 20px;
+        }
+    </style>
 </head>
 <body>
-    <h1>Привет! Скоро здесь будут шахматы</h1>
+    <h1>Шахматы с ботом</h1>
+    
+    <!-- Сюда будет вставляться доска -->
+    <div id="board"></div>
+
+    <!-- Подключаем библиотеки -->
+    <script src="https://cdn.jsdelivr.net/npm/chess.js@1.0.0-beta.8/chess.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/cm-chessboard@8.4.0/src/cm-chessboard/Chessboard.js"></script>
+
+    <script>
+        // 1. Инициализируем правила игры
+        const chess = new Chess();
+        
+        // 2. Рисуем доску на экране
+        const board = new Chessboard(document.getElementById('board'), {
+            position: chess.fen(),
+            orientation: 'white',
+            assetsUrl: 'https://cdn.jsdelivr.net/npm/cm-chessboard@8.4.0/assets/',
+        });
+    </script>
 </body>
 </html>
